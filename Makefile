@@ -1,11 +1,9 @@
 ifeq ($(OS),Windows_NT)
 	# WINDOWS
-    GENERATOR := "Unix Makefiles"
 	EXE       := .exe
 	OPEN      := start
 else
 	# NON-WINDOWS
-	GENERATOR := "Unix Makefiles"
 	EXE       :=
 	UNAME_S := $(shell uname -s)
     ifeq ($(UNAME_S),Darwin)
