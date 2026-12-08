@@ -64,6 +64,7 @@ target_sources(
             "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/StateManager.h"
             "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Timer.h"
             "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Window.h"
+            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/WindowConfig.h"
 )
 
 target_compile_features(FFGEngine
@@ -78,7 +79,7 @@ set_target_properties(FFGEngine PROPERTIES
 
 target_link_libraries(
     FFGEngine
-    PUBLIC glad::glad
+    PUBLIC FFG::glad
     PUBLIC nlohmann_json::nlohmann_json
     PUBLIC SDL3::SDL3-static
     PUBLIC SDL3_image::SDL3_image-static

@@ -10,7 +10,7 @@
 ///
 //===--------------------------------------------------------------------------------------------------------------===//
 
-#include "FFG/ENGINE/Error.h"
+#include "FFG/ENGINE/Error.hpp"
 #include <SDL3/SDL.h>
 #include <format>
 

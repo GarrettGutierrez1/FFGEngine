@@ -10,9 +10,9 @@
 ///
 //===--------------------------------------------------------------------------------------------------------------===//
 
-#include "FFG/ENGINE/Window.h"
-#include "FFG/ENGINE/Constants.h"
-#include "FFG/ENGINE/Error.h"
+#include "FFG/ENGINE/Window.hpp"
+#include "FFG/ENGINE/Constants.hpp"
+#include "FFG/ENGINE/Error.hpp"
 
 namespace FFG::ENGINE {
 

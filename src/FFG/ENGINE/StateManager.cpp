@@ -10,8 +10,8 @@
 ///
 //===--------------------------------------------------------------------------------------------------------------===//
 
-#include "FFG/ENGINE/StateManager.h"
-#include "FFG/ENGINE/State.h"
+#include "FFG/ENGINE/StateManager.hpp"
+#include "FFG/ENGINE/State.hpp"
 
 namespace FFG::ENGINE {
 

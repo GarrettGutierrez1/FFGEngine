@@ -10,9 +10,9 @@
 ///
 //===--------------------------------------------------------------------------------------------------------------===//
 
-#include "FFG/ENGINE/Engine.h"
-#include "FFG/ENGINE/Error.h"
-#include "FFG/ENGINE/State.h"
+#include "FFG/ENGINE/Engine.hpp"
+#include "FFG/ENGINE/Error.hpp"
+#include "FFG/ENGINE/State.hpp"
 #include <SDL3/SDL_system.h>
 #include <string>
 

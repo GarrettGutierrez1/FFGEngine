@@ -52,7 +52,7 @@ TODO_TARGET       := $(DOCS_DIR)/html/todo.html
 all: generate build
 
 generate:
-	cmake -B $(BUILD_DIR) -DCMAKE_EXPORT_COMPILE_COMMANDS=ON $(CMAKE_DEFINES)
+	cmake -B $(BUILD_DIR) $(CMAKE_DEFINES)
 
 build:
 	cmake --build $(BUILD_DIR) -- --no-print-directory
@@ -106,7 +106,7 @@ $(C_COMMANDS_TARGET):
 	@$(MAKE) generate --no-print-directory
 
 $(DOCS_TARGET): $(SOURCE_FILES) $(HEADER_FILES)
-	@$(MAKE) docs  --no-print-directory
+	@$(MAKE) docs --no-print-directory
 
 $(TODO_TARGET): $(SOURCE_FILES) $(HEADER_FILES)
-	@$(MAKE) docs  --no-print-directory
+	@$(MAKE) docs --no-print-directory
