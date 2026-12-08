@@ -21,6 +21,7 @@ set(FFG_ENGINE_SOURCE_DIRECTORIES
 )
 set(FFG_ENGINE_HEADER_DIRECTORIES "${FFG_ENGINE_INCLUDE_DIRECTORY}")
 set(FFG_ENGINE_TARGETS "")
+set(FFG_ENGINE_EXAMPLE_TARGETS "")
 
 # DEPENDENCIES -----------------------------------------------------------------
 
@@ -38,7 +39,7 @@ find_package(sol2 REQUIRED)
 
 print_imported_targets()
 
-# TARGETS ----------------------------------------------------------------------
+# FFGENGINE TARGET -------------------------------------------------------------
 
 add_library(FFGEngine)
 
@@ -57,14 +58,14 @@ target_sources(
         FILE_SET HEADERS
         BASE_DIRS "${FFG_ENGINE_INCLUDE_DIRECTORY}"
         FILES
-            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Constants.h"
-            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Engine.h"
-            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Error.h"
-            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/State.h"
-            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/StateManager.h"
-            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Timer.h"
-            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Window.h"
-            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/WindowConfig.h"
+            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Constants.hpp"
+            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Engine.hpp"
+            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Error.hpp"
+            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/State.hpp"
+            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/StateManager.hpp"
+            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Timer.hpp"
+            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/Window.hpp"
+            "${FFG_ENGINE_INCLUDE_DIRECTORY}/FFG/ENGINE/WindowConfig.hpp"
 )
 
 target_compile_features(FFGEngine
@@ -88,36 +89,39 @@ target_link_libraries(
     PUBLIC sol2::sol2
 )
 
-add_executable(hello_world WIN32)
+set(FFG_ENGINE_TARGETS FFGEngine)
 
-target_sources(
-    hello_world
-    PRIVATE
-        FILE_SET SOURCES
-        BASE_DIRS "${FFG_ENGINE_EXAMPLES_DIRECTORY}"
-        FILES
-            "${FFG_ENGINE_EXAMPLES_DIRECTORY}/hello_world.cpp"
-)
+# EXAMPLE TARGETS --------------------------------------------------------------
 
-target_link_libraries(
-    hello_world
-    PRIVATE FFGEngine
-)
-
-if(NOT FFG_ENGINE_BUILD_EXAMPLES)
-    set_target_properties(hello_world PROPERTIES EXCLUDE_FROM_ALL TRUE)
-endif()
-
-set(FFG_ENGINE_TARGETS
-    FFGEngine
+set(FFG_EXAMPLE_TARGETS
     hello_world
 )
 
-warn_untracked_files(
-    FFG_ENGINE_TARGETS
-    FFG_ENGINE_SOURCE_DIRECTORIES
-    FFG_ENGINE_HEADER_DIRECTORIES
-)
+foreach(EXAMPLE_TARGET IN LISTS FFG_EXAMPLE_TARGETS)
+
+    add_executable(${EXAMPLE_TARGET} WIN32)
+
+    target_sources(
+        ${EXAMPLE_TARGET}
+        PRIVATE
+            FILE_SET SOURCES
+            BASE_DIRS "${FFG_ENGINE_EXAMPLES_DIRECTORY}"
+            FILES
+                "${FFG_ENGINE_EXAMPLES_DIRECTORY}/${EXAMPLE_TARGET}.cpp"
+    )
+
+    target_link_libraries(
+        ${EXAMPLE_TARGET}
+        PRIVATE FFGEngine
+    )
+
+    if(NOT FFG_ENGINE_BUILD_EXAMPLES)
+        set_target_properties(${EXAMPLE_TARGET} PROPERTIES EXCLUDE_FROM_ALL TRUE)
+    endif()
+
+    list(APPEND FFG_ENGINE_TARGETS ${EXAMPLE_TARGET})
+
+endforeach()
 
 # INSTALL ----------------------------------------------------------------------
 
@@ -163,4 +167,12 @@ export(
     EXPORT FFGEngineTargets
     FILE "${CMAKE_CURRENT_BINARY_DIR}/FFGEngineTargets.cmake"
     NAMESPACE FFGEngine::
+)
+
+# WARNINGS ---------------------------------------------------------------------
+
+warn_untracked_files(
+    FFG_ENGINE_TARGETS
+    FFG_ENGINE_SOURCE_DIRECTORIES
+    FFG_ENGINE_HEADER_DIRECTORIES
 )

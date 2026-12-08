@@ -1,5 +1,5 @@
-#define SDL_MAIN_USE_CALLBACKS 1
-#include "FFG/ENGINE/Engine.h"
+#define SDL_MAIN_USE_CALLBACKS 1 // NOLINT(cppcoreguidelines-macro-usage)
+#include "FFG/ENGINE/Engine.hpp"
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <glad/gl.h>
